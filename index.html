@@ -1,76 +1,686 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <title>Seoul Nail & Spa | Online Booking</title>
-
-  <meta name="description"
-        content="Book your appointment online at Seoul Nail & Spa.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Seoul Nail &amp; Spa - Online Booking</title>
   <style>
+    :root {
+      --primary: #8b5e83;
+      --primary-dark: #71496a;
+      --bg: #faf7f9;
+      --card: #ffffff;
+      --border: #e6dce4;
+      --text: #2d242b;
+      --muted: #7a6c77;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #faf7f9;
-      color: #333;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      text-align: center;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
     }
-
     .container {
-      background: white;
-      padding: 40px 25px;
-      border-radius: 18px;
-      width: 85%;
-      max-width: 380px;
-      box-shadow: 0 5px 25px #00000010;
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     }
-
-    h1 { color: #8b5e83; }
-
-    p {
-      line-height: 1.7;
-      color: #666;
+    .hero {
+      text-align: center;
+      padding: 12px 4px 18px;
     }
-
-    a {
-      display: block;
-      background: #8b5e83;
-      color: white;
-      padding: 16px;
+    .hero h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--primary);
+    }
+    .hero .welcome {
+      margin: 14px 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .hero .desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .hero-btn {
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
       border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 25px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    .hero .thanks {
+      margin: 14px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #booking-section {
+      display: none;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 8px;
+    }
+    .meta-line {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 20px 0 10px;
+      color: var(--primary);
+    }
+    .category-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .service-item.selected {
+      border-color: var(--primary);
+      background: #f6eff5;
+    }
+    .service-info {
+      display: flex;
+      flex-direction: column;
+      padding-right: 10px;
+    }
+    .service-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .service-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .service-price {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .summary-bar {
+      background: #f6eff5;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .designer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .designer-btn {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .designer-btn .d-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .designer-btn.active {
+      border-color: var(--primary);
+      background: #f6eff5;
+      color: var(--primary);
+    }
+    .designer-btn.full {
+      grid-column: span 2;
+      background: #fcf9fb;
+    }
+    .designer-btn.full.active {
+      background: #f6eff5;
+    }
+    .designer-btn:disabled {
+      background: #f5f5f5;
+      color: #b5b5b5;
+      border-color: #ececec;
+      cursor: not-allowed;
+    }
+    .notice-box {
+      background: #fdf8fb;
+      border: 1px solid #eadbe6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #5c4958;
+      margin-top: 8px;
+    }
+    .notice-box p {
+      margin: 0;
+    }
+    .notice-box p + p {
+      margin-top: 4px;
+      color: var(--muted);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .slot-btn {
+      padding: 10px 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .slot-btn:disabled {
+      background: #f1f1f1;
+      color: #bbb;
+      border-color: #eee;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .submit-btn:disabled {
+      background: #cbb6c7;
+      cursor: not-allowed;
+    }
+    .msg {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 12px 0;
     }
   </style>
 </head>
-
 <body>
   <div class="container">
-    <h1>Seoul Nail & Spa</h1>
+    <div class="hero">
+      <h1>Seoul Nail &amp; Spa</h1>
+      <p class="welcome">Welcome!</p>
+      <p class="desc">Book your appointment online quickly and conveniently.</p>
+      <button type="button" class="hero-btn" onclick="openBookingForm()">BOOK YOUR APPOINTMENT</button>
+      <p class="thanks">Thank you for choosing Seoul Nail &amp; Spa.</p>
+    </div>
 
-    <p>
-      Welcome!<br>
-      Book your appointment online
-      quickly and conveniently.
-    </p>
+    <div id="booking-section">
+      <p class="meta-line">Hours: 10:00 AM – 6:00 PM (Open 7 Days) · 📞 236-971-0220</p>
 
-    <a href="https://script.google.com/macros/s/AKfycbzVlZ8z6rwYyvfMgD7YPL0Ci5Vht6pZDXhve2JSr-R8dfsGBidqWIFzJLDIEbg8EmjqeA/exec"
-       target="_blank">
-       BOOK YOUR APPOINTMENT
-    </a>
+      <h2>1. 시술 메뉴 선택 · Select Services</h2>
+      <div id="menu-container">
+        <div class="category-label">네일 · Nail Services</div>
+        <div class="service-item" id="item-0" onclick="toggleItem(0)">
+          <div class="service-info">
+            <span class="service-name">Gel Mani · 젤 매니큐어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$50</div>
+        </div>
+        <div class="service-item" id="item-1" onclick="toggleItem(1)">
+          <div class="service-info">
+            <span class="service-name">Gel Pedi · 젤 페디큐어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$60</div>
+        </div>
+        <div class="service-item" id="item-2" onclick="toggleItem(2)">
+          <div class="service-info">
+            <span class="service-name">Cat Eye · 캣아이 젤</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 75 mins (75분)</span>
+          </div>
+          <div class="service-price">$68</div>
+        </div>
+        <div class="service-item" id="item-3" onclick="toggleItem(3)">
+          <div class="service-info">
+            <span class="service-name">Regular Mani · 일반 매니큐어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 45 mins (45분)</span>
+          </div>
+          <div class="service-price">$33</div>
+        </div>
+        <div class="service-item" id="item-4" onclick="toggleItem(4)">
+          <div class="service-info">
+            <span class="service-name">Regular Pedi · 일반 페디큐어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 50 mins (50분)</span>
+          </div>
+          <div class="service-price">$43</div>
+        </div>
+        <div class="service-item" id="item-5" onclick="toggleItem(5)">
+          <div class="service-info">
+            <span class="service-name">Gel Combo (Mani + Pedi) · 젤 콤보</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 110 mins (110분)</span>
+          </div>
+          <div class="service-price">$102</div>
+        </div>
+        <div class="service-item" id="item-6" onclick="toggleItem(6)">
+          <div class="service-info">
+            <span class="service-name">Regular Combo (Mani + Pedi) · 일반 콤보</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 90 mins (90분)</span>
+          </div>
+          <div class="service-price">$70</div>
+        </div>
+        <div class="service-item" id="item-7" onclick="toggleItem(7)">
+          <div class="service-info">
+            <span class="service-name">Gel X / Acrylic · 젤엑스 / 아크릴 연장</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 90 mins (90분)</span>
+          </div>
+          <div class="service-price">$80</div>
+        </div>
+        <div class="service-item" id="item-8" onclick="toggleItem(8)">
+          <div class="service-info">
+            <span class="service-name">Kids Mani (under 10) · 키즈 매니큐어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 30 mins (30분)</span>
+          </div>
+          <div class="service-price">$25</div>
+        </div>
 
-    <p style="font-size:12px;">
-      Thank you for choosing Seoul Nail & Spa.
-    </p>
+        <div class="category-label">뷰티 &amp; 스파 · Beauty &amp; Spa</div>
+        <div class="service-item" id="item-9" onclick="toggleItem(9)">
+          <div class="service-info">
+            <span class="service-name">Silk Hydration Facial · 실크 수분 페이셜</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$88</div>
+        </div>
+        <div class="service-item" id="item-10" onclick="toggleItem(10)">
+          <div class="service-info">
+            <span class="service-name">Micro Needling · 마이크로 니들링</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$78</div>
+        </div>
+        <div class="service-item" id="item-11" onclick="toggleItem(11)">
+          <div class="service-info">
+            <span class="service-name">Eyelash Extension · 속눈썹 연장</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 90 mins (90분)</span>
+          </div>
+          <div class="service-price">$75</div>
+        </div>
+        <div class="service-item" id="item-12" onclick="toggleItem(12)">
+          <div class="service-info">
+            <span class="service-name">Moist Eyelash Lift · 모이스트 속눈썹 펌</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$58</div>
+        </div>
+        <div class="service-item" id="item-13" onclick="toggleItem(13)">
+          <div class="service-info">
+            <span class="service-name">Black Head / Acne · 블랙헤드 / 트러블 케어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$68</div>
+        </div>
+        <div class="service-item" id="item-14" onclick="toggleItem(14)">
+          <div class="service-info">
+            <span class="service-name">Back &amp; Shoulder Care · 등·어깨 케어</span>
+            <span class="service-meta">예상 소요시간 · Est. Duration: 약 60 mins (60분)</span>
+          </div>
+          <div class="service-price">$88</div>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <span>예상 소요시간 · Est. Duration: <strong id="total-time">0</strong> mins (분)</span>
+        <span>예상 금액 · Est. Total: $<strong id="total-price">0</strong></span>
+      </div>
+
+      <h2>2. 날짜 선택 (내일부터 예약 가능) · Select Date (From Tomorrow)</h2>
+      <input type="date" id="booking-date" onchange="onDateChange()">
+
+      <h2>3. 선호 디자이너 선택 · Preferred Designer</h2>
+      <div class="designer-grid" id="designer-grid">
+        <button type="button" class="designer-btn full active" data-designer="ANY" onclick="selectDesigner('ANY', this)">
+          <span>상관없음 (원장 추천 배정) · Any Designer (Owner's Pick)</span>
+          <span class="d-sub">선택한 날짜·시간에 가능한 디자이너로 자동 배정 · Auto-assigned to available stylist</span>
+        </button>
+        <button type="button" class="designer-btn" data-designer="Haley" onclick="selectDesigner('Haley', this)">
+          <span>Haley (헤일리)</span>
+          <span class="d-sub" id="sub-Haley">Mon, Tue, Thu–Sat · 10:00 AM – 3:00 PM</span>
+        </button>
+        <button type="button" class="designer-btn" data-designer="Liz" onclick="selectDesigner('Liz', this)">
+          <span>Liz (리즈)</span>
+          <span class="d-sub" id="sub-Liz">Tue–Sun · 10:00 AM – 6:00 PM</span>
+        </button>
+        <button type="button" class="designer-btn" data-designer="Janice" onclick="selectDesigner('Janice', this)">
+          <span>Janice (재니스)</span>
+          <span class="d-sub" id="sub-Janice">Mon–Thu 10–6 / Fri 10–4</span>
+        </button>
+        <button type="button" class="designer-btn" data-designer="Sunny" onclick="selectDesigner('Sunny', this)">
+          <span>Sunny (써니)</span>
+          <span class="d-sub" id="sub-Sunny">Mon–Sat · 12:00 PM – 6:00 PM</span>
+        </button>
+      </div>
+
+      <div class="notice-box">
+        <p>※ <strong>안내:</strong> 당일 온라인 예약은 불가합니다(당일 문의: 236-971-0220). 매장 워크인(현장) 예약 상황이나 디자이너 일정에 따라 담당 디자이너가 교체되거나 시간이 일부 조율될 수 있습니다.</p>
+        <p>※ <strong>Notice:</strong> Same-day online booking is unavailable (please call 236-971-0220). Assigned stylists or times may be adjusted depending on walk-in availability or stylist schedules.</p>
+      </div>
+
+      <h2>4. 예약 시간 선택 · Select Time</h2>
+      <div id="slots-container" class="msg">시술 메뉴와 날짜를 선택해 주세요 · Please select services and a date.</div>
+
+      <h2>5. 고객 정보 입력 · Customer Information</h2>
+      <input type="text" id="cust-name" placeholder="성함 · Name *" required>
+      <input type="tel" id="cust-phone" placeholder="전화번호 · Phone *" required>
+      <input type="email" id="cust-email" placeholder="이메일 · Email (캘린더 초대장 수신용 / Calendar Invite)">
+      <textarea id="cust-notes" rows="2" placeholder="요청사항 · Notes (예: 젤 제거 필요, 선호 디자인 / e.g., Gel removal, preferred style)"></textarea>
+
+      <button type="button" class="submit-btn" id="submit-btn" onclick="submitBooking()">예약 확정하기 · Confirm Booking</button>
+    </div>
   </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxPCvCCDpMyOjRr4CcGRyc1d2BfOTvtf9qxo5MN_OYhQWpSNo8od2jKsrdeUfcjxlk/exec";
+
+    const MENU_ITEMS = [
+      { name: "Gel Mani · 젤 매니큐어", price: 50, duration: 60 },
+      { name: "Gel Pedi · 젤 페디큐어", price: 60, duration: 60 },
+      { name: "Cat Eye · 캣아이 젤", price: 68, duration: 75 },
+      { name: "Regular Mani · 일반 매니큐어", price: 33, duration: 45 },
+      { name: "Regular Pedi · 일반 페디큐어", price: 43, duration: 50 },
+      { name: "Gel Combo (Mani + Pedi) · 젤 콤보", price: 102, duration: 110 },
+      { name: "Regular Combo (Mani + Pedi) · 일반 콤보", price: 70, duration: 90 },
+      { name: "Gel X / Acrylic · 젤엑스 / 아크릴 연장", price: 80, duration: 90 },
+      { name: "Kids Mani (under 10) · 키즈 매니큐어", price: 25, duration: 30 },
+      { name: "Silk Hydration Facial · 실크 수분 페이셜", price: 88, duration: 60 },
+      { name: "Micro Needling · 마이크로 니들링", price: 78, duration: 60 },
+      { name: "Eyelash Extension · 속눈썹 연장", price: 75, duration: 90 },
+      { name: "Moist Eyelash Lift · 모이스트 속눈썹 펌", price: 58, duration: 60 },
+      { name: "Black Head / Acne · 블랙헤드 / 트러블 케어", price: 68, duration: 60 },
+      { name: "Back & Shoulder Care · 등·어깨 케어", price: 88, duration: 60 }
+    ];
+
+    const DESIGNER_HOURS = {
+      Haley:  { 1: [10, 15], 2: [10, 15], 4: [10, 15], 5: [10, 15], 6: [10, 15] },
+      Liz:    { 0: [10, 18], 2: [10, 18], 3: [10, 18], 4: [10, 18], 5: [10, 18], 6: [10, 18] },
+      Janice: { 1: [10, 18], 2: [10, 18], 3: [10, 18], 4: [10, 18], 5: [10, 16] },
+      Sunny:  { 1: [12, 18], 2: [12, 18], 3: [12, 18], 4: [12, 18], 5: [12, 18], 6: [12, 18] }
+    };
+
+    const DESIGNER_DEFAULT_DESC = {
+      Haley: "Mon, Tue, Thu–Sat · 10:00 AM – 3:00 PM",
+      Liz: "Tue–Sun · 10:00 AM – 6:00 PM",
+      Janice: "Mon–Thu 10–6 / Fri 10–4",
+      Sunny: "Mon–Sat · 12:00 PM – 6:00 PM"
+    };
+
+    let selectedIndices = new Set();
+    let selectedDesigner = "ANY";
+    let selectedTime = null;
+
+    function openBookingForm() {
+      const sec = document.getElementById('booking-section');
+      sec.style.display = 'block';
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getTomorrowStr() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function init() {
+      const tomorrow = getTomorrowStr();
+      const dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        dateInput.min = tomorrow;
+        dateInput.value = tomorrow;
+      }
+      updateDesignerAvailability();
+    }
+
+    function onDateChange() {
+      const dateInput = document.getElementById('booking-date');
+      const tomorrow = getTomorrowStr();
+      if (dateInput.value && dateInput.value < tomorrow) {
+        alert('당일 온라인 예약은 불가합니다. 내일 이후 날짜를 선택해 주세요.\nSame-day online booking is unavailable. Please select tomorrow or later.');
+        dateInput.value = tomorrow;
+      }
+      updateDesignerAvailability();
+      loadSlots();
+    }
+
+    function updateDesignerAvailability() {
+      const dateInput = document.getElementById('booking-date');
+      const dateStr = dateInput ? dateInput.value : '';
+      if (!dateStr) return;
+
+      const parts = dateStr.split('-');
+      const dayOfWeek = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)).getDay();
+
+      ['Haley', 'Liz', 'Janice', 'Sunny'].forEach(name => {
+        const btn = document.querySelector(`.designer-btn[data-designer="${name}"]`);
+        const sub = document.getElementById(`sub-${name}`);
+        if (!btn || !sub) return;
+
+        const shift = DESIGNER_HOURS[name][dayOfWeek];
+        if (!shift) {
+          btn.disabled = true;
+          sub.textContent = "선택한 요일 휴무 · Off on selected day";
+          if (selectedDesigner === name) {
+            const anyBtn = document.querySelector('.designer-btn[data-designer="ANY"]');
+            if (anyBtn) selectDesigner('ANY', anyBtn, false);
+          }
+        } else {
+          btn.disabled = false;
+          sub.textContent = DESIGNER_DEFAULT_DESC[name];
+        }
+      });
+    }
+
+    function toggleItem(idx) {
+      const el = document.getElementById('item-' + idx);
+      if (!el) return;
+
+      if (selectedIndices.has(idx)) {
+        selectedIndices.delete(idx);
+        el.classList.remove('selected');
+      } else {
+        selectedIndices.add(idx);
+        el.classList.add('selected');
+      }
+      updateSummary();
+      loadSlots();
+    }
+
+    function selectDesigner(designer, btnEl, triggerLoad = true) {
+      selectedDesigner = designer;
+      document.querySelectorAll('.designer-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      if (triggerLoad) loadSlots();
+    }
+
+    function getTotals() {
+      let totalDuration = 0;
+      let totalPrice = 0;
+      let names = [];
+      selectedIndices.forEach(idx => {
+        totalDuration += MENU_ITEMS[idx].duration;
+        totalPrice += MENU_ITEMS[idx].price;
+        names.push(MENU_ITEMS[idx].name);
+      });
+      return { totalDuration, totalPrice, servicesText: names.join(', ') };
+    }
+
+    function updateSummary() {
+      const { totalDuration, totalPrice } = getTotals();
+      document.getElementById('total-time').textContent = totalDuration;
+      document.getElementById('total-price').textContent = totalPrice;
+    }
+
+    async function loadSlots() {
+      selectedTime = null;
+      const dateStr = document.getElementById('booking-date').value;
+      const { totalDuration } = getTotals();
+      const box = document.getElementById('slots-container');
+
+      if (!dateStr || totalDuration === 0) {
+        box.className = 'msg';
+        box.textContent = '시술 메뉴와 날짜를 선택해 주세요 · Please select services and a date.';
+        return;
+      }
+
+      if (dateStr < getTomorrowStr()) {
+        box.className = 'msg';
+        box.textContent = '당일 온라인 예약은 불가합니다 · Same-day online booking is unavailable.';
+        return;
+      }
+
+      box.className = 'msg';
+      box.textContent = '예약 가능 시간을 확인 중입니다 · Checking available slots...';
+
+      try {
+        const url = `${API_URL}?action=slots&date=${encodeURIComponent(dateStr)}&duration=${totalDuration}&designer=${encodeURIComponent(selectedDesigner)}`;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.ok === false) throw new Error(data.error || 'API 오류');
+        const slots = data.slots || [];
+
+        box.innerHTML = '';
+        if (slots.length === 0) {
+          box.className = 'msg';
+          box.textContent = '예약 가능한 시간이 없습니다 · No available slots.';
+          return;
+        }
+        box.className = 'slots-grid';
+        slots.forEach(slot => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slot-btn';
+          btn.textContent = slot.time;
+          btn.disabled = !slot.available;
+          btn.onclick = () => {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedTime = slot.time;
+          };
+          box.appendChild(btn);
+        });
+      } catch (err) {
+        box.className = 'msg';
+        box.textContent = `시간 조회 중 오류가 발생했습니다 (${err.message}). 잠시 후 다시 시도해 주세요.`;
+      }
+    }
+
+    async function submitBooking() {
+      const { totalDuration, totalPrice, servicesText } = getTotals();
+      const date = document.getElementById('booking-date').value;
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const notes = document.getElementById('cust-notes').value.trim();
+
+      if (totalDuration === 0) return alert('시술 메뉴를 선택해 주세요 · Please select at least one service.');
+      if (!date || date < getTomorrowStr()) return alert('당일 예약은 불가합니다. 내일 이후 날짜를 선택해 주세요 · Please select tomorrow or later.');
+      if (!selectedTime) return alert('예약 시간을 선택해 주세요 · Please select a time slot.');
+      if (!name || !phone) return alert('성함과 연락처를 입력해 주세요 · Please enter name and phone.');
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = '예약 처리 중 · Processing...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            date, time: selectedTime, name, phone, email, notes,
+            preferredDesigner: selectedDesigner,
+            totalDuration, totalPrice, servicesText
+          })
+        });
+        const result = await res.json();
+        alert(result.message);
+        if (result.success) {
+          selectedIndices.clear();
+          document.querySelectorAll('.service-item').forEach(el => el.classList.remove('selected'));
+          updateSummary();
+          loadSlots();
+        }
+      } catch (err) {
+        alert(`예약 처리 중 통신 오류가 발생했습니다 (${err.message}). 잠시 후 다시 시도해 주세요.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '예약 확정하기 · Confirm Booking';
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
 </body>
 </html>
